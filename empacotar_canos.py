@@ -49,7 +49,7 @@ if __name__ == '__main__':
         bb = json.loads((AQUI / f'cano_{t}.bbmodel').read_text(encoding='utf8'))
         tx = {'t': f'canos:block/cano_{t}', 'particle': f'canos:block/cano_{t}'}
         wimg(P / f'assets/canos/textures/block/cano_{t}.png', tex0(bb))
-        for parte in ('centro', 'braco', 'extrator'):
+        for parte in ('centro', 'braco', 'extrator', 'filtro', 'extrator_filtro'):
             wjson(P / f'assets/canos/models/block/cano_{t}_{parte}.json', {
                 'parent': 'minecraft:block/block',
                 'textures': tx,
