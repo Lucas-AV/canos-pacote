@@ -1,0 +1,12 @@
+{
+ "pack": {
+  "description": "Canos 3D (6 tiers) - servidor Potatos",
+  "pack_format": 97,
+  "supported_formats": [
+   46,
+   200
+  ],
+  "min_format": 46,
+  "max_format": 200
+ }
+}
