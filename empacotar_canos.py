@@ -74,6 +74,44 @@ if __name__ == '__main__':
             'model': {'type': 'minecraft:model', 'model': f'canos:item/cano_{t}'}
         })
 
+    # Chave de cano (wrench 16x16 minimalista: cabeca de cobre + cabo de ferro + detalhe patinado)
+    PAL = {
+        '.': (0, 0, 0, 0),
+        'c': (0x8f, 0x48, 0x32, 255), 'C': (0xd1, 0x7b, 0x5b, 255), 'L': (0xf5, 0xb4, 0x9b, 255),
+        'i': (0x58, 0x5d, 0x66, 255), 'I': (0xb8, 0xbc, 0xc2, 255), 'W': (0xe8, 0xec, 0xf0, 255),
+        'p': (0x2f, 0x57, 0x4e, 255), 'P': (0x6e, 0xb0, 0xa0, 255),
+    }
+    GRID = [
+        '..........cCc...',
+        '.........cCLc...',
+        '........cCL..c..',
+        '........cC..cCc.',
+        '........cC.cCLc.',
+        '........cCLCCc..',
+        '.......pPCCCc...',
+        '......iWPpc.....',
+        '.....iWIi.......',
+        '....iWIi........',
+        '...iWIi.........',
+        '..iWIi..........',
+        '.pPIi...........',
+        '.pPp............',
+        '..p.............',
+        '................',
+    ]
+    w_im = Image.new('RGBA', (16, 16))
+    for y, row in enumerate(GRID):
+        for x, ch in enumerate(row):
+            w_im.putpixel((x, y), PAL[ch])
+    wimg(P / 'assets/canos/textures/item/chave_cano.png', w_im)
+    wjson(P / 'assets/canos/models/item/chave_cano.json', {
+        'parent': 'minecraft:item/handheld',
+        'textures': {'layer0': 'canos:item/chave_cano'},
+    })
+    wjson(P / 'assets/canos/items/chave_cano.json', {
+        'model': {'type': 'minecraft:model', 'model': 'canos:item/chave_cano'}
+    })
+
     zip_path = AQUI / 'Canos-java.zip'
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(P.rglob('*')):
